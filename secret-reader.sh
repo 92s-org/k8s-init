@@ -5,7 +5,7 @@
 # 3. if not exist throw the error
 
 if [ -f /secrets/mysql-secret.txt ]; then
-    ROOT_PASSWORD=$(cat /secrets/mysql-secret.txt)
+    ROOT_PASSWORD=$(cat /secrets/mysql.env)
     echo "Password accessed successfully"
 else
     echo "cant find the password"
