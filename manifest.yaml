@@ -23,33 +23,36 @@ spec:
         component: mysql
     spec:
       serviceAccountName: roboshop-mysql
-      initContainers:
-      - name: secret-reader
-        image: amazon/aws-cli
-        command:
-        - sh
-        - -c
-        - |
-            SECRET=$(aws secretsmanager get-secret-value \
-              --secret-id roboshop/dev/mysql_root_password \
-              --query SecretString --output text) || exit 1
+      # initContainers:
+      # - name: secret-reader
+      #   image: amazon/aws-cli
+      #   command:
+      #   - sh
+      #   - -c
+      #   - |
+      #       SECRET=$(aws secretsmanager get-secret-value \
+      #         --secret-id roboshop/dev/mysql_root_password \
+      #         --query SecretString --output text) || exit 1
 
-            echo "$SECRET" | jq -r '"export MYSQL_ROOT_PASSWORD=" + (.MYSQL_ROOT_PASSWORD | @sh)' \
-              > /secrets/mysql.env || exit 1
-            echo "secret is fetched"
-        volumeMounts:
-        - name: mysql-secret
-          mountPath: /secrets
+      #       echo "$SECRET" | jq -r '"export MYSQL_ROOT_PASSWORD=" + (.MYSQL_ROOT_PASSWORD | @sh)' \
+      #         > /secrets/mysql.env || exit 1
+      #       echo "secret is fetched"
+      #   volumeMounts:
+      #   - name: mysql-secret
+      #     mountPath: /secrets
       containers:
       - name: mysql
-        image: joindevops/mysql:5.0.0
+        image: joindevops/mysql:1.0.0
         imagePullPolicy: Always
-        volumeMounts:
-        - name: mysql-secret
-          mountPath: /secrets
-      volumes:
-      - name: mysql-secret
-        emptyDir: {}
+        envFrom:
+        - secretRef:
+            name: mysql
+        # volumeMounts:
+        # - name: mysql-secret
+        #   mountPath: /secrets
+      # volumes:
+      # - name: mysql-secret
+      #   emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
