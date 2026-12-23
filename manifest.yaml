@@ -30,11 +30,13 @@ spec:
         - sh
         - -c
         - |
-            aws secretsmanager get-secret-value --secret-id \
-            roboshop/dev/mysql_root_password --query SecretString \
-            --output text | jq -r '.MYSQL_ROOT_PASSWORD' > /secrets/mysql-secret.txt
-            echo "Secret fetched successfully"
-            cat /secrets/mysql-secret.txt # just for testing, we should not do this
+            SECRET=$(aws secretsmanager get-secret-value \
+              --secret-id roboshop/dev/mysql_root_password \
+              --query SecretString --output text) || exit 1
+
+            echo "$SECRET" | jq -r '"export MYSQL_ROOT_PASSWORD=" + (.MYSQL_ROOT_PASSWORD | @sh)' \
+              > /secrets/mysql.env || exit 1
+            echo "secret is fetched"
         volumeMounts:
         - name: mysql-secret
           mountPath: /secrets

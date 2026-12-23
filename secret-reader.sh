@@ -12,7 +12,6 @@ else
     exit 1
 fi
 
-export MYSQL_ROOT_PASSWORD=$ROOT_PASSWORD
-rm /secrets/mysql-secret.txt
+source /secrets/mysql.env
 
 exec /usr/local/bin/docker-entrypoint.sh mysqld
