@@ -4,7 +4,7 @@
 # 2. if exist export and remove
 # 3. if not exist throw the error
 
-if [ -f /secrets/mysql-secret.txt ]; then
+if [ -f /secrets/mysql.env ]; then
     ROOT_PASSWORD=$(cat /secrets/mysql.env)
     echo "Password accessed successfully"
 else
