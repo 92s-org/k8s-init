@@ -43,6 +43,7 @@ spec:
       containers:
       - name: mysql
         image: joindevops/mysql:5.0.0
+        imagePullPolicy: Always
         volumeMounts:
         - name: mysql-secret
           mountPath: /secrets
